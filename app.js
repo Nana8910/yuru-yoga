@@ -146,7 +146,7 @@ function viewToday() {
         <h2>今週のポーズ</h2>
         ${
           prog.videoUrl
-            ? `<a class="btn video" href="${esc(prog.videoUrl)}" target="_blank" rel="noopener">${icon('play')}動画</a>`
+            ? `<a class="btn video" href="${esc(prog.videoUrl)}" ${/^https?:/i.test(prog.videoUrl) ? 'target="_blank" rel="noopener"' : ''}>${icon('play')}動画</a>`
             : ''
         }
       </div>
@@ -416,7 +416,7 @@ function viewSettings() {
             .join('')}
           <button class="btn ghost add" data-act="addpose" data-week="${w}">${icon('plus')}ポーズを追加</button>
           <label class="field-label" for="video-${w}">動画URL</label>
-          <input id="video-${w}" class="input video-input" type="url" inputmode="url" data-week="${w}" value="${esc(prog.videoUrl)}" placeholder="https://www.youtube.com/...">
+          <input id="video-${w}" class="input video-input" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" data-week="${w}" value="${esc(prog.videoUrl)}" placeholder="https://… または shortcuts://…">
         </section>`;
     })
     .join('');
@@ -578,7 +578,9 @@ function debounceSave(id, fn, ms = 400) {
 function normalizeUrl(s) {
   const t = s.trim();
   if (!t) return '';
-  return /^https?:\/\//i.test(t) ? t : `https://${t}`;
+  if (/^(javascript|data|vbscript):/i.test(t)) return '';
+  // https:// のほか、shortcuts:// などアプリを開くリンクもそのまま使う
+  return /^[a-z][a-z0-9+.-]*:/i.test(t) ? t : `https://${t}`;
 }
 
 // ---------- イベント（委譲） ----------

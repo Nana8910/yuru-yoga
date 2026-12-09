@@ -1,5 +1,5 @@
 // アプリを更新したら VERSION を上げてください（キャッシュが入れ替わります）
-const VERSION = 'v1';
+const VERSION = 'v3';
 const SHELL_CACHE = `shell-${VERSION}`;
 const FONT_CACHE = 'fonts-v1';
 
@@ -14,6 +14,7 @@ const SHELL = [
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/aya-logo.png',
 ];
 
 self.addEventListener('install', (event) => {

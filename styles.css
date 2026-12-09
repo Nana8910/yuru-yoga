@@ -976,3 +976,252 @@ a {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* ========== ayayoga ロゴに合わせたテーマ（上の基本スタイルを上書き） ========== */
+:root {
+  --bg: #fffdf7;
+  --text: #2a2326;
+  --sub: #6f676b;
+  --main: #205577;
+  --deep: #205577;
+  --w1: #fdeff5;
+  --w2: #fff6dc;
+  --w3: #e8f1f7;
+  --w4: #e7f4ee;
+  --w1s: #f2bfd4;
+  --w2s: #f1d48a;
+  --w3s: #a9c7de;
+  --w4s: #a5d4bf;
+  --am: #fff3d6;
+  --pm: #e3edf6;
+  --am-dot: #e5b752;
+  --pm-dot: #5f8db0;
+  --line: #d6dde4;
+  --radius: 18px;
+  --shadow: 0 1px 0 rgba(32, 85, 119, 0.04);
+}
+
+body {
+  font-family: 'Jost', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  background:
+    linear-gradient(152deg, #fdeff5 0 30%, transparent 30%) fixed,
+    linear-gradient(208deg, #e8f1f7 0 26%, transparent 26%) fixed,
+    var(--bg);
+}
+
+/* サイトと同じ、上の紺の細いライン */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top) + 6px);
+  background: #205577;
+  z-index: 45;
+}
+
+#app {
+  position: relative;
+  padding-top: calc(env(safe-area-inset-top) + 28px);
+}
+
+/* ロゴを右上に（今日の画面だけ） */
+#app:has(.today-head)::before {
+  content: '';
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 22px);
+  right: 18px;
+  width: 78px;
+  height: 52px;
+  background: url('./icons/aya-logo.png') center / contain no-repeat;
+}
+
+h1,
+h2,
+.day-n,
+.chip,
+.check-label,
+.message {
+  font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+h2 {
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+}
+
+.card,
+.stat,
+.segs {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #e9ecef;
+  box-shadow: none;
+}
+
+.day-n {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 40px;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.chip {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  border-radius: 4px;
+}
+
+.today-head .date {
+  letter-spacing: 0.06em;
+}
+
+.btn {
+  border-radius: 8px;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.btn.ghost {
+  background: #f1f4f7;
+}
+
+.btn.video {
+  background: #205577;
+  border-color: #205577;
+}
+
+.icon-btn {
+  border: 1px solid #e9ecef;
+  box-shadow: none;
+}
+
+.check {
+  border-radius: 20px;
+  border: 1.5px dashed #c5d0da;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+}
+
+.check-label {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.check.am.on {
+  background: var(--am);
+  border: 1.5px solid #f3df9f;
+}
+
+.check.pm.on {
+  background: var(--pm);
+  border: 1.5px solid #c3d6e8;
+}
+
+.check.am.on .check-icon {
+  color: #c99520;
+}
+
+.check.pm.on .check-icon {
+  color: #205577;
+}
+
+.check.on .check-state {
+  color: var(--text);
+}
+
+.message {
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.pose-list li::before {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #205577;
+}
+
+.day7.is-today {
+  background: #f1f4f7;
+}
+
+.month-count b,
+.stat-val b,
+.wnum b {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.cell {
+  border-radius: 8px;
+}
+
+.cell.today {
+  border-color: #205577;
+}
+
+.track {
+  background: #eef1f4;
+}
+
+.seg {
+  border-radius: 999px;
+}
+
+.seg.on {
+  background: #205577;
+}
+
+.photo-frame,
+.photo-frame.empty {
+  border-radius: 12px;
+}
+
+.photo-frame.empty .icon {
+  color: #205577;
+}
+
+.nudge {
+  border-radius: 12px;
+  border: 1px solid #c5d0da;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.tabbar {
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: none;
+  border-top: 1px solid #e9ecef;
+}
+
+.tabbar a {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.tabbar a.on {
+  color: #205577;
+}
+
+.tabbar a.on .tab-icon {
+  background: none;
+  box-shadow: inset 0 -2px 0 #205577;
+  border-radius: 0;
+}
+
+.sheet {
+  border-radius: 20px 20px 0 0;
+}
+
+#toast {
+  background: #205577;
+  border-radius: 8px;
+}
